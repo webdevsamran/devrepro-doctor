@@ -21,7 +21,7 @@ because the refusals matter as much as the exposures.
 ```
 
 No SDK dependency: the protocol is JSON-RPC 2.0 with three methods that matter,
-and this project's runtime dependencies are typer, rich and pydantic. A server
+and this project's runtime dependencies are click, typer, rich and pydantic. A server
 you must install a second package to run is one most people will not run.
 
 ## Why this project fits better than the others

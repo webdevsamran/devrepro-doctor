@@ -5,6 +5,25 @@ Format based on Keep a Changelog; versioning follows SemVer.
 
 ## [Unreleased]
 
+## [0.2.1] - 2027-01-01
+
+### Fixed - a fresh install crashed on its first command
+
+`pip install` followed by `devrepro doctor` ended in `ModuleNotFoundError: No
+module named 'click'`. The command line imports click itself, but the package
+only asked for typer and relied on typer to bring click along. Typer has stopped
+doing that. `click>=8.1,<9.0` is now a dependency of its own.
+
+CI could not see this: every job installs the development extras, and Flask
+brings click with it. Two things watch for it now:
+
+- `.github/workflows/fresh-install.yml` installs the package without extras on
+  Linux, Windows and macOS, and runs `devrepro --version` and `devrepro doctor`.
+  It runs on every push and once a week, because this fault arrived from outside
+  while nothing in the repository changed.
+- `tests/test_runtime_dependencies.py` compares every package the command line
+  imports on start with the dependencies in `pyproject.toml`.
+
 A correctness pass, in the same spirit as 0.2.0: things the project claimed to
 do, it now actually does. Every item below was found by running the tool, not
 by reading it.

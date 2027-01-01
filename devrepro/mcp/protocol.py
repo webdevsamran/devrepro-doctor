@@ -19,7 +19,7 @@ are addressed here and each is a property worth stating rather than a detail:
    exactly the authority this must not delegate.
 
 No MCP SDK dependency. The protocol is JSON-RPC 2.0 with three methods that
-matter, and this project's runtime dependencies are typer, rich and pydantic --
+matter, and this project's runtime dependencies are click, typer, rich and pydantic --
 it already hand-reads YAML rather than adding a parser. A server that a user
 must install a second package to run is a server most people will not run.
 """

@@ -1,0 +1,55 @@
+name: Fresh install
+
+# ci.yml installs the development extras, which bring packages a user never gets.
+# That hid a missing dependency: `devrepro doctor` crashed for everybody who
+# followed the README while CI was green. This installs what a user installs.
+#
+# The weekly run is the point. The dependency went missing because another
+# project published a release, not because anything was pushed here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fresh-install:
+    name: Fresh install (${{ matrix.os }}, ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.11", "3.14"]
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install without extras
+        run: python -m pip install .
+      - name: The version is printed
+        run: devrepro --version
+      - name: The scan runs to its verdict
+        # 0, 1 and 2 are all verdicts about the runner (docs/EXIT-CODES.md), so
+        # none of them fails this job. A Python crash also exits 1, which is why
+        # the exit code alone is not enough and the output is read as well.
+        run: |
+          code=0
+          devrepro doctor > scan.txt 2>&1 || code=$?
+          cat scan.txt
+          echo "exit code: $code"
+          test "$code" -le 2
+          grep -q "DevRepro Doctor v" scan.txt
+          if grep -q "Traceback (most recent call last)" scan.txt; then exit 1; fi

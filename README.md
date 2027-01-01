@@ -100,7 +100,7 @@ layout and the rule ids are the program's, not prose:
 <!-- capture:doctor -->
 ```console
 $ devrepro doctor
-                                  DevRepro Doctor v0.2.0 — Windows                                  
+                                  DevRepro Doctor v0.2.1 — Windows                                  
 ┏━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃ State   ┃ Rule                                 ┃ Summary                                         ┃
 ┡━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩

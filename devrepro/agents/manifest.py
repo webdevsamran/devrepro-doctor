@@ -389,8 +389,8 @@ def ci_declared_commands(root: Path | str) -> list[str]:
 
     A deliberately small YAML reader: it recognises `run:` in both scalar and
     block form, which is all this comparison needs, and avoids adding a YAML
-    dependency to a package whose only runtime deps are typer, rich and
-    pydantic.
+    dependency to a package whose only runtime deps are click, typer, rich
+    and pydantic.
     """
     root = Path(root)
     commands: list[str] = []

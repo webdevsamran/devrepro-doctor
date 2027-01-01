@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "devrepro-doctor"
-version = "0.2.0"
+version = "0.2.1"
 description = "Find out why a repository will not build on this machine: cross-platform developer-environment diagnostics, reproducibility snapshots, machine-to-machine diffs and AI-agent readiness. Read-only, no telemetry."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -48,6 +48,9 @@ classifiers = [
   "Typing :: Typed",
 ]
 dependencies = [
+  # Imported directly by devrepro/cli/app.py. Typer used to bring it and stopped,
+  # so it has to be asked for by name.
+  "click>=8.1,<9.0",
   "typer>=0.12,<1.0",
   "rich>=13.7,<16.0",
   "pydantic>=2.6,<3.0",
@@ -69,7 +72,8 @@ test = [
   # the tests parse them with a real YAML reader rather than trusting a regex.
   # It is deliberately not a runtime dependency: the agent-manifest reader in
   # devrepro/agents/ handles the small subset of YAML it needs by hand, so the
-  # installed package still depends only on typer, rich and pydantic.
+  # installed package still depends only on click, typer, rich and
+  # pydantic.
   "PyYAML>=6.0,<7.0",
 ]
 lint = [
