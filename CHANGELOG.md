@@ -5,7 +5,15 @@ Format based on Keep a Changelog; versioning follows SemVer.
 
 ## [Unreleased]
 
-## [0.2.1] - 2027-01-01
+## [0.3.0] - 2027-01-01
+
+### Fixed - the release job could not sign
+
+It asked cosign for a signature and a certificate in two files. Cosign 3 wants
+one bundle instead and stops when no file is named for it. Each release file now
+gets a `.sigstore.json` bundle that holds both, and
+[docs/release.md](docs/release.md) has the command that checks it. The signing
+step had never run: 0.2.0 was released without signatures.
 
 ### Fixed - a fresh install crashed on its first command
 

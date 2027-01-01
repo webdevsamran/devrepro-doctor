@@ -103,7 +103,7 @@ files alone.
 
 ## Release
 
-Maintainers cut releases per [docs/release.md](docs/release.md): a `v*` tag builds, generates an SPDX SBOM, and publishes to PyPI through Trusted Publishing (provenance attested by the publish action; no separate checksum files are produced).
+Maintainers cut releases per [docs/release.md](docs/release.md): a `v*` tag builds, generates an SPDX SBOM, attests the build, and creates the GitHub release with checksums and signatures. The upload to PyPI is skipped until the repository variable `PUBLISH_ENABLED` is `true`.
 Do not claim Homebrew/winget/Scoop availability until those packages exist.
 
 ## Questions

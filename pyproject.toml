@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "devrepro-doctor"
-version = "0.2.1"
+version = "0.3.0"
 description = "Find out why a repository will not build on this machine: cross-platform developer-environment diagnostics, reproducibility snapshots, machine-to-machine diffs and AI-agent readiness. Read-only, no telemetry."
 readme = "README.md"
 license = { text = "Apache-2.0" }

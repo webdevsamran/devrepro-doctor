@@ -114,8 +114,11 @@ jobs:
         run: |
           for file in dist/*; do
             [ -f "$file" ] || continue
-            case "$file" in *.sig|*.pem) continue;; esac
-            cosign sign-blob "$file"               --output-signature "$file.sig"               --output-certificate "$file.pem"
+            case "$file" in *.sigstore.json) continue;; esac
+            # One bundle with signature and certificate. Cosign 3 ignores
+            # --output-signature and --output-certificate when it signs
+            # without a key, and stops if --bundle names no file.
+            cosign sign-blob "$file" --bundle "$file.sigstore.json"
           done
 
       - name: Create release with artifacts

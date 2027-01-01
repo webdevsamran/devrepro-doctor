@@ -21,7 +21,7 @@ devrepro doctor
 <!-- capture:doctor -->
 ```console
 $ devrepro doctor
-                                  DevRepro Doctor v0.2.1 — Windows                                  
+                                  DevRepro Doctor v0.3.0 — Windows                                  
 ┏━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃ State   ┃ Rule                                 ┃ Summary                                         ┃
 ┡━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
